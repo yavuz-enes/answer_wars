@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" async></script>
+  <title>Answer Wars</title>
+  <link rel="stylesheet" href="game.css">
+  <script src="questions.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <!-- Startup / Event Select Modal -->
+  <div id="startupModal" class="modal-overlay">
+    <div class="modal-content">
+      <h1 class="modal-title">Answer Wars</h1>
+      <p class="modal-subtitle">Select event and enter team names</p>
+      <div id="eventSelector" class="event-selector"></div>
+      <div class="input-group">
+        <input type="text" id="team1Input" placeholder="Team 1" maxlength="15">
+        <input type="text" id="team2Input" placeholder="Team 2" maxlength="15">
+      </div>
+      <button id="startGameBtn" class="start-btn">Start!</button>
+    </div>
+  </div>
+
+  <!-- Main Game View -->
+  <div id="gameView" class="stage">
+    <div class="team-box team-left" id="team1Box">
+      <div class="team-name" id="team1NameDisplay">Team 1</div>
+      <div class="team-score" id="team1ScoreBoard">0</div>
+      <div class="team-strikes" id="team1StrikesBox"></div>
+    </div>
+
+    <div class="container">
+      <div class="top-meta">
+        <div class="round-badge event-badge" id="eventBadge">1st Event</div>
+        <div class="round-badge" id="roundBadge">Question 1 / 5</div>
+        <div class="multiplier-badge hidden-view" id="multiplierBadge">2X POINTS</div>
+      </div>
+      <div class="subtitle" id="subtitleBox">We asked the whole school:</div>
+      <div class="question" id="questionBox">❓❓❓</div>
+
+      <div class="answers" id="answersList"></div>
+
+      <div class="total-row">
+        <div class="total-score" id="totalScore">Total: 0</div>
+      </div>
+    </div>
+
+    <div class="team-box team-right" id="team2Box">
+      <div class="team-name" id="team2NameDisplay">Team 2</div>
+      <div class="team-score" id="team2ScoreBoard">0</div>
+      <div class="team-strikes" id="team2StrikesBox"></div>
+    </div>
+  </div>
+
+  <!-- Minimal Final View -->
+  <div id="finalView" class="final-stage hidden-view">
+    <div class="final-banner" id="winnerBanner">🏆 Winner</div>
+    <div class="final-scores">
+      <div class="final-team-card" id="finalTeam1Card">
+        <div class="team-name" id="finalTeam1Name">Team 1</div>
+        <div class="team-score" id="finalTeam1Score">0</div>
+      </div>
+      <div class="final-team-card" id="finalTeam2Card">
+        <div class="team-name" id="finalTeam2Name">Team 2</div>
+        <div class="team-score" id="finalTeam2Score">0</div>
+      </div>
+    </div>
+    <button id="newGameBtn" class="start-btn">New Game</button>
+  </div>
+
+  <div id="redX">✖</div>
+
+  <audio id="dongSound" src="dong.mp3" preload="auto"></audio>
+  <audio id="importantSound" src="important.mp3" preload="auto"></audio>
+</body>
+</html>
